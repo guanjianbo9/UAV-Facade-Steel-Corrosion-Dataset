@@ -5,6 +5,3 @@ val: val.txt
 test: test.txt
 names:
   0: corrosion
-  1: spalling
-  2: hollow
-  3: defect

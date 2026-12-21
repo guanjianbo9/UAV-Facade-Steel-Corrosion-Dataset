@@ -1,5 +1,2 @@
 class_id,original_name,release_name,total_boxes,role
-0,crack,corrosion,4755,primary visible surface corrosion
-1,spalling,spalling,0,unused legacy class
-2,hollow,hollow,0,unused legacy class
-3,defect,defect,6,auxiliary legacy class; training only
+0,crack,corrosion,4755,visible surface corrosion

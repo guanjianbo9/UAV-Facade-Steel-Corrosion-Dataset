@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Download the five v1.0.0 GitHub Release image ZIPs and extract them safely."""
+"""Download the five unchanged v1.0.0 image ZIPs for the v1.0.1 annotation release."""
 
 from __future__ import annotations
 
@@ -171,7 +171,8 @@ def verify_files(root: Path, images: dict[str, str], labels: dict[str, str]) -> 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--repo", help="Public GitHub repository in OWNER/REPO format")
-    parser.add_argument("--tag", default="v1.0.0", help="GitHub release tag")
+    parser.add_argument("--tag", default="v1.0.0",
+                        help="GitHub image-asset release tag (v1.0.1 annotations use v1.0.0 image ZIPs)")
     parser.add_argument("--root", type=Path, default=Path(__file__).resolve().parent.parent,
                         help="Dataset repository folder (default: parent of scripts/)")
     parser.add_argument("--archives-dir", type=Path,

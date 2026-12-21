@@ -12,17 +12,28 @@
     "test": 144
   },
   "category_counts": {
-    "0": 4755,
-    "1": 0,
-    "2": 0,
-    "3": 6
+    "0": 4755
   },
-  "all_boxes": 4761,
-  "empty_label_files": 273,
-  "all_label_files_byte_identical_to_original": true,
+  "all_boxes": 4755,
+  "empty_label_files": 274,
   "all_images_have_no_exif_or_xmp": true,
   "all_primary_jpeg_coding_streams_identical": true,
   "decoded_primary_pixel_comparison_passed": 26,
   "fixed_and_budget_image_lists_verified": 24,
-  "checksummed_image_label_pairs": 1447
+  "checksummed_image_label_pairs": 1447,
+  "annotation_version": "1.0.1",
+  "image_asset_tag": "v1.0.0",
+  "empty_label_files_by_split": {
+    "train": 220,
+    "val": 27,
+    "test": 27
+  },
+  "label_files_byte_identical_to_original": 1446,
+  "all_retained_boxes_original_class_id_and_coordinates": true,
+  "modified_label_files": [
+    {
+      "path": "labels/Steel_0001.txt",
+      "excluded_differently_coded_annotation_records": 6
+    }
+  ]
 }

@@ -2,11 +2,11 @@
 
 [中文说明](README_CN.md)
 
-This dataset contains 1,447 UAV photographs from one building, at 4,000 × 2,250 pixels, with paired YOLO-format bounding-box annotations. Its research target is visible surface corrosion on facade steel support components.
+This dataset contains 1,447 UAV photographs from one building, at 4,000 × 2,250 pixels, with paired YOLO-format bounding-box annotations. Version 1.0.1 provides 4,755 bounding boxes for a single target class, visible surface corrosion on facade steel support components.
 
 ## Download the dataset
 
-This GitHub repository contains the labels, category mapping, exact experimental split lists and data integrity metadata. The five image archives are distributed as [GitHub Release assets](../../releases) under tag `v1.0.0`.
+The [v1.0.1 annotation release](https://github.com/guanjianbo9/UAV-Facade-Steel-Corrosion-Dataset/releases/tag/v1.0.1) contains the single-class labels, category mapping, exact experimental split lists and data integrity metadata. It uses the five unchanged image archives distributed as [v1.0.0 GitHub Release assets](https://github.com/guanjianbo9/UAV-Facade-Steel-Corrosion-Dataset/releases/tag/v1.0.0).
 
 | Release asset | Contents |
 |---|---|
@@ -20,10 +20,10 @@ This GitHub repository contains the labels, category mapping, exact experimental
 
 ### Option A. Automatic download and verification
 
-Clone the repository, open its folder and run the following commands. The script uses Python 3.10 or later and only the standard library.
+Clone the v1.0.1 annotation release, open its folder and run the following commands. The script uses Python 3.10 or later and only the standard library. The `--tag` option identifies the image-asset release tag.
 
 ```sh
-git clone https://github.com/guanjianbo9/UAV-Facade-Steel-Corrosion-Dataset.git
+git clone --branch v1.0.1 https://github.com/guanjianbo9/UAV-Facade-Steel-Corrosion-Dataset.git
 cd UAV-Facade-Steel-Corrosion-Dataset
 python scripts/download_images.py --repo guanjianbo9/UAV-Facade-Steel-Corrosion-Dataset --tag v1.0.0 --verify
 ```
@@ -32,7 +32,7 @@ The script downloads the five release assets into `.dataset_downloads/`, checks 
 
 ### Option B. Manual or offline download
 
-Download all five ZIPs from the [Releases page](../../releases). Each archive already contains an `images/` directory. Extract all five into the repository root so that the final path is `images/Steel_0001.JPG`, not `images/images/Steel_0001.JPG`. Alternatively, let the script verify and extract the already-downloaded ZIPs together:
+Download all five ZIPs from the [v1.0.0 image-asset release](https://github.com/guanjianbo9/UAV-Facade-Steel-Corrosion-Dataset/releases/tag/v1.0.0) and use the v1.0.1 repository checkout. Each archive already contains an `images/` directory. Extract all five into the repository root so that the final path is `images/Steel_0001.JPG`. Alternatively, let the script verify and extract the already-downloaded ZIPs together:
 
 ```sh
 python scripts/download_images.py --local-only --archives-dir "PATH_TO_ZIP_FILES" --verify
@@ -40,34 +40,26 @@ python scripts/download_images.py --local-only --archives-dir "PATH_TO_ZIP_FILES
 
 To verify a manually extracted dataset without downloading anything, run `python scripts/download_images.py --verify-only`.
 
-## Image preparation and annotation categories
+## Image preparation and annotations
 
-The JPEG coding data of the primary pictures in the original camera files were retained without image re-encoding. Embedded EXIF/GPS/XMP and related nonessential metadata were removed; secondary pictures in the original MPO containers are excluded. All label files, including empty ones, are byte-identical to the original annotations.
+The JPEG coding data of the primary pictures in the original camera files were retained without image re-encoding. Embedded EXIF/GPS/XMP and related nonessential metadata were removed, and secondary pictures in the original MPO containers are excluded.
 
-In the original annotation tool, category 0 was named `crack` because the interface did not provide a corrosion category. The dataset author used this category for visible surface corrosion. The release corrects the category name to `corrosion` and preserves its integer category ID and bounding-box coordinates.
+The published annotation set has one class, `corrosion` (ID 0), representing visible surface corrosion. All 4,755 annotations are retained at their original class ID and bounding-box coordinates.
 
-| ID | Original name | Release name | Number of boxes | Role |
-|---|---|---|---:|---|
-| 0 | crack | corrosion | 4,755 | Primary research target: visible surface corrosion |
-| 1 | spalling | spalling | 0 | Unused legacy category |
-| 2 | hollow | hollow | 0 | Unused legacy category |
-| 3 | defect | defect | 6 | Auxiliary legacy labels, training only |
-| **Total** | | | **4,761** | |
+Version 1.0.1 excludes six differently coded records from `Steel_0001.txt` to align the public annotation set with the historical category-0 evaluation. The photograph remains in its fixed training partition with an empty label file. All other 1,446 label files are byte-identical to the original annotations. The [v1.0.0 annotation snapshot](https://github.com/guanjianbo9/UAV-Facade-Steel-Corrosion-Dataset/tree/v1.0.0) remains available to reproduce the historical dataset. The photograph archives and partition lists are unchanged.
 
-The six category-3 boxes are all in `Steel_0001.JPG` and remain separate to reproduce the original training protocol. Validation and test annotations belong exclusively to category 0, and the reported corrosion detection metrics concern this category. `class_mapping.csv` maps the legacy and corrected class names.
-
-Each nonempty label line follows the YOLO format `class_id center_x center_y width height`, where coordinates are normalized by image dimensions. There are 273 empty label files; these are part of the original split. The unmatched image `Steel_0500.JPG` is excluded, as in the frozen experiment. A small number of original coordinates show at most approximately 0.001125 pixel of boundary rounding and are preserved.
+Each nonempty label line follows the YOLO format `class_id center_x center_y width height`, where coordinates are normalized by image dimensions. There are 274 empty label files in v1.0.1. The unmatched image `Steel_0500.JPG` is excluded, as in the frozen experiment. A small number of original coordinates show at most approximately 0.001125 pixel of boundary rounding and are preserved.
 
 ## Fixed partitions and training budgets
 
-| Partition | Images | Corrosion boxes | Auxiliary defect boxes | Empty label files |
-|---|---:|---:|---:|---:|
-| Training | 1,159 | 3,745 | 6 | 219 |
-| Validation | 144 | 509 | 0 | 27 |
-| Test | 144 | 501 | 0 | 27 |
-| **Total** | **1,447** | **4,755** | **6** | **273** |
+| Partition | Images | Corrosion boxes | Empty label files |
+|---|---:|---:|---:|
+| Training | 1,159 | 3,745 | 220 |
+| Validation | 144 | 509 | 27 |
+| Test | 144 | 501 | 27 |
+| **Total** | **1,447** | **4,755** | **274** |
 
-The image identifiers in these partitions do not overlap. The partitions are defined at the image level, and all images come from one building. `fixed_split_manifest.csv` lists every image, its frozen partition and per-category box counts.
+The image identifiers in these partitions do not overlap. The partitions are defined at the image level, and all images come from one building. `fixed_split_manifest.csv` lists every image, its frozen partition and corrosion box count.
 
 `splits/budgets/` provides the 100, 200, 400 and 800-image training subsets with seeds 0–4 and the complete 1,159-image training set. Within each seed, the reduced-budget subsets are nested and entirely within the frozen training partition. The fixed validation and test images are shared across budgets.
 
@@ -77,8 +69,8 @@ The image identifiers in these partitions do not overlap. The partitions are def
 dataset/
 ├── images/                    # 1,447 JPEG images from GitHub Release ZIPs
 ├── labels/                    # 1,447 paired YOLO label files
-├── classes.txt                # Category names in integer-ID order
-├── class_mapping.csv          # Original names and release names
+├── classes.txt                # Single public class, corrosion (ID 0)
+├── class_mapping.csv          # Mapping of the retained annotation class
 ├── fixed_split_manifest.csv   # Exact partition and per-image box counts
 ├── train.txt                  # Training image paths
 ├── val.txt                    # Validation image paths
@@ -95,11 +87,11 @@ dataset/
 └── README_CN.md
 ```
 
-The image paths in the lists are relative to the individual list file. Pass the absolute path of `data.yaml` to Ultralytics YOLO. Where an installed version requires an explicit dataset root, add `path: <absolute dataset directory>` in a local copy of the YAML. To reproduce a reduced training budget, replace its `train` field with the required `splits/budgets/D*_seed*.txt` file. Reproducing the original training configuration includes retaining the four numeric class IDs; filtering training to class 0 removes the six auxiliary boxes and changes that configuration.
+The image paths in the lists are relative to the individual list file. Pass the absolute path of `data.yaml` to Ultralytics YOLO. Where an installed version requires an explicit dataset root, add `path: <absolute dataset directory>` in a local copy of the YAML. To use a reduced training budget, replace its `train` field with the required `splits/budgets/D*_seed*.txt` file. The v1.0.1 configuration defines the single corrosion class.
 
 ## Integrity
 
-`release_integrity.json` records verification of all original primary JPEG coding streams and label-file bytes. Decoded primary pixels were checked for 26 distributed samples and matched exactly in every sample. All images passed the header, dimension and EXIF/XMP removal checks. `file_checksums.csv` allows verification after downloading and extraction; `image_sanitization_audit.csv` records the image-level checks.
+`release_integrity.json` records verification of all original primary JPEG coding streams and the v1.0.1 label files, including the changed label file. Decoded primary pixels were checked for 26 distributed samples and matched exactly in every sample. All images passed the header, dimension and EXIF/XMP removal checks. `file_checksums.csv` allows verification after downloading and extraction, and `image_sanitization_audit.csv` records the image-level checks.
 
 ## License and academic research use
 
@@ -124,8 +116,8 @@ Suggested dataset citation:
 
 ```text
 Guan, J., and Xia, Y. (2026). UAV imagery and bounding-box annotations for
-facade steel-support corrosion. Version 1.0.0. GitHub.
-https://github.com/guanjianbo9/UAV-Facade-Steel-Corrosion-Dataset/releases/tag/v1.0.0
+facade steel-support corrosion. Version 1.0.1. GitHub.
+https://github.com/guanjianbo9/UAV-Facade-Steel-Corrosion-Dataset/releases/tag/v1.0.1
 ```
 
 ## Contact

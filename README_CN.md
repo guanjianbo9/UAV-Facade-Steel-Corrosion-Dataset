@@ -2,11 +2,11 @@
 
 [English](README.md)
 
-本数据集包含同一栋建筑的1,447张无人机影像，主图尺寸均为4,000 × 2,250像素，配有YOLO格式的目标检测框标注。本文的研究对象为建筑外立面钢支撑构件的可见表面锈蚀。
+本数据集包含同一栋建筑的1,447张无人机影像，主图尺寸均为4,000 × 2,250像素，配有YOLO格式的目标检测框标注。v1.0.1 版本面向建筑外立面钢支撑构件的可见表面锈蚀单类别检测任务，包含4,755个锈蚀标注框。
 
 ## 数据集下载
 
-GitHub 仓库包含检测框标注、类别映射、实际实验划分以及核查文件。全部图像存放在 [GitHub Releases](../../releases) 的 `v1.0.0` 版本中，分为以下五个ZIP压缩包。
+[v1.0.1 标注发布版本](https://github.com/guanjianbo9/UAV-Facade-Steel-Corrosion-Dataset/releases/tag/v1.0.1) 包含单类别检测框标注、类别映射、实际实验划分及核查文件。图像复用 [v1.0.0 版本](https://github.com/guanjianbo9/UAV-Facade-Steel-Corrosion-Dataset/releases/tag/v1.0.0) 中此前发布的五个完整图像压缩包，内容保持一致。
 
 | 压缩包 | 内容 |
 |---|---|
@@ -20,10 +20,10 @@ GitHub 仓库包含检测框标注、类别映射、实际实验划分以及核�
 
 ### 方法一：自动下载及校验
 
-克隆仓库，在仓库目录中执行以下命令。下载脚本要求Python 3.10或以上版本，只使用Python标准库。
+克隆 v1.0.1 标注发布版本，在仓库目录中执行以下命令。下载脚本要求Python 3.10或以上版本，只使用Python标准库。参数 `--tag` 表示图像压缩包所在的发布版本。
 
 ```sh
-git clone https://github.com/guanjianbo9/UAV-Facade-Steel-Corrosion-Dataset.git
+git clone --branch v1.0.1 https://github.com/guanjianbo9/UAV-Facade-Steel-Corrosion-Dataset.git
 cd UAV-Facade-Steel-Corrosion-Dataset
 python scripts/download_images.py --repo guanjianbo9/UAV-Facade-Steel-Corrosion-Dataset --tag v1.0.0 --verify
 ```
@@ -32,7 +32,7 @@ python scripts/download_images.py --repo guanjianbo9/UAV-Facade-Steel-Corrosion-
 
 ### 方法二：手动或离线下载
 
-从 [Releases 页面](../../releases) 下载五个ZIP压缩包，每个压缩包内已包含 `images/` 目录。全部解压到仓库根目录，最终路径应类似 `images/Steel_0001.JPG`。也可将五个ZIP集中放入同一目录，再执行以下命令完成离线校验及解压。
+从 [v1.0.0 图像发布页面](https://github.com/guanjianbo9/UAV-Facade-Steel-Corrosion-Dataset/releases/tag/v1.0.0) 下载五个ZIP压缩包，并使用 v1.0.1 仓库版本中的标注和配置。每个压缩包内已包含 `images/` 目录，全部解压到仓库根目录，最终路径应类似 `images/Steel_0001.JPG`。也可将五个ZIP集中放入同一目录，再执行以下命令完成离线校验及解压。
 
 ```sh
 python scripts/download_images.py --local-only --archives-dir "压缩包所在目录" --verify
@@ -40,34 +40,26 @@ python scripts/download_images.py --local-only --archives-dir "压缩包所在�
 
 如已手动解压完毕，可以执行 `python scripts/download_images.py --verify-only` 仅检查现有图像和标注文件，无需再次下载。
 
-## 图像与标注类别说明
+## 图像与标注说明
 
-发布图像保留原始相机文件的主图JPEG编码数据，无需重新编码像素；已去除EXIF、GPS、XMP等非必要元数据，且不包含原始MPO容器中的次级图像。所有标签文件与原标注逐字节一致，包括空标注文件。
+发布图像保留原始相机文件的主图JPEG编码数据，无需重新编码像素。已去除EXIF、GPS、XMP等非必要元数据，且不包含原始MPO容器中的次级图像。
 
-原始标注工具没有锈蚀类别，标注者因此使用名为 `crack` 的类别0标注可见表面锈蚀。公开版将类别名修正为 `corrosion`，整数ID和目标框坐标均保持原样。
+公开标注集仅包含 `corrosion`（ID 0）一个类别，表示可见表面锈蚀。4,755个标注框的原始类别ID及坐标均保持不变。
 
-| 类别ID | 原名称 | 公开名称 | 标注框数量 | 用途 |
-|---|---|---|---:|---|
-| 0 | crack | corrosion | 4,755 | 主要研究目标，可见表面锈蚀 |
-| 1 | spalling | spalling | 0 | 原有类别，无实际标注 |
-| 2 | hollow | hollow | 0 | 原有类别，无实际标注 |
-| 3 | defect | defect | 6 | 辅助标注，仅存在于训练集 |
-| **合计** | | | **4,761** | |
+为使公开标注范围与历史类别0评价一致，v1.0.1 将 `Steel_0001.txt` 中六条采用其他类别编码的记录排除于公开标注集。对应图像仍保留在原固定训练集，标注文件为空。其余1,446份标注文件与原始标注逐字节一致。[v1.0.0 标注快照](https://github.com/guanjianbo9/UAV-Facade-Steel-Corrosion-Dataset/tree/v1.0.0) 继续保留，以供复现历史数据。图像压缩包和数据划分保持不变。
 
-类别3的6个框均来自 `Steel_0001.JPG`，为复现原训练协议而独立保留。验证集和测试集全部标注均属于类别0，论文报告的锈蚀检测指标也仅针对类别0。类别名称对应关系见 `class_mapping.csv`。
-
-非空标注行遵循YOLO检测框格式 `class_id center_x center_y width height`，坐标以图像尺寸归一化。保留原实验中的273个空标注文件。无对应标注的 `Steel_0500.JPG` 未纳入原实验，也不在本发布版本中。少量坐标最多约有0.001125像素的边界舍入误差，保持原坐标以对应原始实验。
+非空标注行遵循YOLO检测框格式 `class_id center_x center_y width height`，坐标以图像尺寸归一化。v1.0.1 共有274个空标注文件。无对应标注的 `Steel_0500.JPG` 未纳入原实验，也不在本发布版本中。少量坐标最多约有0.001125像素的边界舍入误差，保持原坐标以对应原始实验。
 
 ## 固定数据划分及训练规模
 
-| 划分 | 图像数 | 锈蚀框数 | 辅助缺陷框数 | 空标注文件数 |
-|---|---:|---:|---:|---:|
-| 训练集 | 1,159 | 3,745 | 6 | 219 |
-| 验证集 | 144 | 509 | 0 | 27 |
-| 测试集 | 144 | 501 | 0 | 27 |
-| **合计** | **1,447** | **4,755** | **6** | **273** |
+| 划分 | 图像数 | 锈蚀框数 | 空标注文件数 |
+|---|---:|---:|---:|
+| 训练集 | 1,159 | 3,745 | 220 |
+| 验证集 | 144 | 509 | 27 |
+| 测试集 | 144 | 501 | 27 |
+| **合计** | **1,447** | **4,755** | **274** |
 
-训练、验证和测试影像标识互不重叠；数据划分属于单栋建筑的图像层面划分。`fixed_split_manifest.csv` 记录各图像的实际固定划分和分类别标注框计数。
+训练、验证和测试影像标识互不重叠，数据划分属于单栋建筑的图像层面划分。`fixed_split_manifest.csv` 记录各图像的实际固定划分和锈蚀标注框数量。
 
 `splits/budgets/` 提供100、200、400、800张和完整1,159张的原图列表。四个缩减规模各有随机种子0–4的真实实验列表。同一种子下的缩减训练集具有嵌套关系，且均来自固定训练集；验证和测试集始终保持相同。
 
@@ -93,11 +85,11 @@ python scripts/download_images.py --local-only --archives-dir "压缩包所在�
 └── README_CN.md
 ```
 
-YOLO训练时请传入此目录中 `data.yaml` 的绝对路径。如所用版本需要显式指定根目录，可在本地YAML副本中设置 `path: <数据集绝对路径>`。复现缩减训练规模时，将YAML的 `train` 字段指向所需的 `splits/budgets/D*_seed*.txt` 列表。为复现论文原始训练配置，应保留四类数字ID；仅训练类别0会改变原训练配置。
+YOLO训练时请传入此目录中 `data.yaml` 的绝对路径。如所用版本需要显式指定根目录，可在本地YAML副本中设置 `path: <数据集绝对路径>`。采用缩减训练规模时，将YAML的 `train` 字段指向所需的 `splits/budgets/D*_seed*.txt` 列表。v1.0.1 的配置定义单一锈蚀类别。
 
 ## 完整性核查
 
-`release_integrity.json` 记录了发布副本的完整性核查结果。全部1,447张原始主图JPEG编码数据及原标注字节均保持一致；对26张分布式抽取样本进行解码像素比对也完全一致。全部图像通过分辨率、JPEG单图像文件头及EXIF/XMP去除检查。`image_sanitization_audit.csv` 提供逐图核查结果，`file_checksums.csv` 可用于下载后核查文件。
+`release_integrity.json` 记录了发布副本的完整性核查结果，包括原始主图JPEG编码数据及 v1.0.1 标注文件的字节校验，其中记录了一个发生变更的标注文件。对26张分布式抽取样本进行解码像素比对均完全一致。全部图像通过分辨率、JPEG单图像文件头及EXIF/XMP去除检查。`image_sanitization_audit.csv` 提供逐图核查结果，`file_checksums.csv` 可用于下载后核查文件。
 
 ## 数据许可与学术研究使用
 
@@ -122,8 +114,8 @@ YOLO训练时请传入此目录中 `data.yaml` 的绝对路径。如所用版本
 
 ```text
 Guan, J., and Xia, Y. (2026). UAV imagery and bounding-box annotations for
-facade steel-support corrosion. Version 1.0.0. GitHub.
-https://github.com/guanjianbo9/UAV-Facade-Steel-Corrosion-Dataset/releases/tag/v1.0.0
+facade steel-support corrosion. Version 1.0.1. GitHub.
+https://github.com/guanjianbo9/UAV-Facade-Steel-Corrosion-Dataset/releases/tag/v1.0.1
 ```
 
 ## 联系方式

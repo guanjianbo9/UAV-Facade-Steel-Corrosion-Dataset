@@ -4,7 +4,7 @@ This license takes effect upon authorized publication of the Dataset by its copy
 
 ## 1. Scope
 
-In this license, the Dataset means the UAV images, corrosion and auxiliary detection annotations, category mappings, image partition and training-budget lists, and accompanying dataset metadata made available with an approved release of the UAV Facade Steel Corrosion Dataset. The Licensor means the copyright holders of the Dataset or their duly authorized representative.
+In this license, the Dataset means the UAV images, corrosion detection annotations, category mapping, image partition and training-budget lists, and accompanying dataset metadata made available with an approved release of the UAV Facade Steel Corrosion Dataset. The Licensor means the copyright holders of the Dataset or their duly authorized representative.
 
 The Dataset is intended for scientific study of visible surface corrosion on facade steel support components. All rights are reserved except those expressly granted under the adopted license.
 

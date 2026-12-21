@@ -1,4 +1,1 @@
 corrosion
-spalling
-hollow
-defect
