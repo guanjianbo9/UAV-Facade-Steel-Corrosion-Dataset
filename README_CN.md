@@ -103,8 +103,8 @@ YOLO训练时请传入此目录中 `data.yaml` 的绝对路径。如所用版本
 
 ## 数据集作者
 
-- Jianbo Guan（第一作者）
-- Yu Xia（第二作者）
+- [Jianbo Guan](https://github.com/guanjianbo9)（第一作者）
+- [Yu Xia](https://github.com/LotusRosa)（第二作者）
 
 ## 引用方式
 

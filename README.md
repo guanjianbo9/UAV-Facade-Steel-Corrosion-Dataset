@@ -105,8 +105,8 @@ These terms apply to the authorized public release of the dataset.
 
 ## Dataset authors
 
-- Jianbo Guan (first author)
-- Yu Xia (second author)
+- [Jianbo Guan](https://github.com/guanjianbo9) (first author)
+- [Yu Xia](https://github.com/LotusRosa) (second author)
 
 ## Citation
 
