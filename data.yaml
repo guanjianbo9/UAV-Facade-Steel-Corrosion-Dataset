@@ -1,0 +1,10 @@
+# Pass the absolute path to this YAML file to Ultralytics YOLO.
+# Omitting path lets supported versions resolve the root from the YAML location.
+train: train.txt
+val: val.txt
+test: test.txt
+names:
+  0: corrosion
+  1: spalling
+  2: hollow
+  3: defect

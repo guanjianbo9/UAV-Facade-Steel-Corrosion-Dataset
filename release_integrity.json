@@ -1,0 +1,28 @@
+{
+  "images": 1447,
+  "label_files": 1447,
+  "image_dimensions": [
+    4000,
+    2250
+  ],
+  "physical_image_format": "single-image JPEG",
+  "split_counts": {
+    "train": 1159,
+    "val": 144,
+    "test": 144
+  },
+  "category_counts": {
+    "0": 4755,
+    "1": 0,
+    "2": 0,
+    "3": 6
+  },
+  "all_boxes": 4761,
+  "empty_label_files": 273,
+  "all_label_files_byte_identical_to_original": true,
+  "all_images_have_no_exif_or_xmp": true,
+  "all_primary_jpeg_coding_streams_identical": true,
+  "decoded_primary_pixel_comparison_passed": 26,
+  "fixed_and_budget_image_lists_verified": 24,
+  "checksummed_image_label_pairs": 1447
+}

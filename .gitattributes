@@ -1,0 +1,2 @@
+# Preserve the original annotation bytes for SHA-256 verification on every OS.
+labels/** -text
